@@ -1,15 +1,24 @@
 from rest_framework import serializers
-from .models import Cat, Owner
+from .models import Achievement, Cat, Owner
 
-class OwnerSerializer(serializers.ModelSerializer):
+
+class AchievementSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Owner
-        fields = ('id', 'first_name', 'last_name', 'cats') 
-
+        model = Achievement
+        fields = ('id', 'name')
 
 class CatSerializer(serializers.ModelSerializer):
-    owner = OwnerSerializer(read_only=True) 
-    
+    owner = serializers.StringRelatedField(read_only=True)
+    achievements = AchievementSerializer(read_only=True, many=True)
+
     class Meta:
         model = Cat
-        fields = ('id', 'name', 'color', 'birth_year', 'owner')
+        fields = ('id', 'name', 'color', 'birth_year', 'owner', 'achievements')
+
+
+class OwnerSerializer(serializers.ModelSerializer):
+    cats = serializers.StringRelatedField(many=True, read_only=True)
+
+    class Meta:
+        model = Owner
+        fields = ('id', 'first_name', 'last_name', 'cats')
