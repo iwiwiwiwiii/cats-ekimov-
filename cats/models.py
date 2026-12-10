@@ -17,11 +17,17 @@ class Owner(models.Model):
 
 
 class Cat(models.Model):
+    CHOICES = (
+        ('Gray', 'Серый'),
+        ('Black', 'Чёрный'),
+        ('White', 'Белый'),
+        ('Ginger', 'Рыжий'),
+        ('Mixed', 'Смешанный'),
+    )
+
     name = models.CharField(max_length=16)
-    color = models.CharField(max_length=16)
-    # Оставляем возможность быть пустым для старых котиков
-    birth_year = models.IntegerField(null=True, blank=True) 
-    # Оставляем возможность быть пустым, чтобы миграции прошли гладко
+    color = models.CharField(max_length=16, choices=CHOICES)
+    birth_year = models.IntegerField(null=True, blank=True)
     owner = models.ForeignKey(
         Owner, 
         related_name='cats', 
@@ -29,7 +35,6 @@ class Cat(models.Model):
         null=True, 
         blank=True
     )
-    # blank=True нужен для админки и валидации, чтобы можно было не указывать достижения
     achievements = models.ManyToManyField(Achievement, through='AchievementCat', blank=True)
 
     def __str__(self):
